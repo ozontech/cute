@@ -133,7 +133,7 @@ func (it *Test) doRequest(t T, baseReq *http.Request) (*http.Response, error) {
 
 func (it *Test) validateResponseCode(resp *http.Response) error {
 	if it.Expect.Code != 0 && it.Expect.Code != resp.StatusCode {
-		return cuteErrors.NewAssertError(
+		return cuteErrors.NewStatusCodeError(
 			"Assert response code",
 			fmt.Sprintf("Response code expect %v, but was %v", it.Expect.Code, resp.StatusCode),
 			resp.StatusCode,
