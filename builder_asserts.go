@@ -344,10 +344,26 @@ func (qt *cute) ExpectExecuteTimeout(t time.Duration) ExpectHTTPBuilder {
 	return qt
 }
 
+func (qt *cute) AssertExecuteTimeout(t time.Duration) ExpectHTTPBuilder {
+	return qt.ExpectExecuteTimeout(t)
+}
+
+func (qt *cute) RequireExecuteTimeout(t time.Duration) ExpectHTTPBuilder {
+	return qt.ExpectExecuteTimeout(t)
+}
+
 func (qt *cute) ExpectStatus(code int) ExpectHTTPBuilder {
 	qt.tests[qt.countTests].Expect.Code = code
 
 	return qt
+}
+
+func (qt *cute) AssertStatus(code int) ExpectHTTPBuilder {
+	return qt.ExpectStatus(code)
+}
+
+func (qt *cute) RequireStatus(code int) ExpectHTTPBuilder {
+	return qt.ExpectStatus(code)
 }
 
 func (qt *cute) ExpectJSONSchemaString(schema string) ExpectHTTPBuilder {
@@ -356,14 +372,38 @@ func (qt *cute) ExpectJSONSchemaString(schema string) ExpectHTTPBuilder {
 	return qt
 }
 
+func (qt *cute) AssertJSONSchemaString(schema string) ExpectHTTPBuilder {
+	return qt.ExpectJSONSchemaString(schema)
+}
+
+func (qt *cute) RequireJSONSchemaString(schema string) ExpectHTTPBuilder {
+	return qt.ExpectJSONSchemaString(schema)
+}
+
 func (qt *cute) ExpectJSONSchemaByte(schema []byte) ExpectHTTPBuilder {
 	qt.tests[qt.countTests].Expect.JSONSchema.Byte = schema
 
 	return qt
 }
 
+func (qt *cute) AssertJSONSchemaByte(schema []byte) ExpectHTTPBuilder {
+	return qt.ExpectJSONSchemaByte(schema)
+}
+
+func (qt *cute) RequireJSONSchemaByte(schema []byte) ExpectHTTPBuilder {
+	return qt.ExpectJSONSchemaByte(schema)
+}
+
 func (qt *cute) ExpectJSONSchemaFile(filePath string) ExpectHTTPBuilder {
 	qt.tests[qt.countTests].Expect.JSONSchema.File = filePath
 
 	return qt
+}
+
+func (qt *cute) AssertJSONSchemaFile(filePath string) ExpectHTTPBuilder {
+	return qt.ExpectJSONSchemaFile(filePath)
+}
+
+func (qt *cute) RequireJSONSchemaFile(filePath string) ExpectHTTPBuilder {
+	return qt.ExpectJSONSchemaFile(filePath)
 }

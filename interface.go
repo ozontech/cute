@@ -239,20 +239,40 @@ type ExpectHTTPBuilder interface {
 	// ExpectExecuteTimeout is function for validate time of execution
 	// Default value - 10 seconds
 	ExpectExecuteTimeout(t time.Duration) ExpectHTTPBuilder
+	// AssertExecuteTimeout is an alias for ExpectExecuteTimeout.
+	AssertExecuteTimeout(t time.Duration) ExpectHTTPBuilder
+	// RequireExecuteTimeout is an alias for ExpectExecuteTimeout.
+	RequireExecuteTimeout(t time.Duration) ExpectHTTPBuilder
 
 	// ExpectStatus is function for validate response status code
 	ExpectStatus(code int) ExpectHTTPBuilder
+	// AssertStatus is an alias for ExpectStatus.
+	AssertStatus(code int) ExpectHTTPBuilder
+	// RequireStatus is an alias for ExpectStatus.
+	RequireStatus(code int) ExpectHTTPBuilder
 
 	// ExpectJSONSchemaString is function for validate response by json schema from string
 	ExpectJSONSchemaString(schema string) ExpectHTTPBuilder
+	// AssertJSONSchemaString is an alias for ExpectJSONSchemaString.
+	AssertJSONSchemaString(schema string) ExpectHTTPBuilder
+	// RequireJSONSchemaString is an alias for ExpectJSONSchemaString.
+	RequireJSONSchemaString(schema string) ExpectHTTPBuilder
 	// ExpectJSONSchemaByte is function for validate response by json schema from byte
 	ExpectJSONSchemaByte(schema []byte) ExpectHTTPBuilder
+	// AssertJSONSchemaByte is an alias for ExpectJSONSchemaByte.
+	AssertJSONSchemaByte(schema []byte) ExpectHTTPBuilder
+	// RequireJSONSchemaByte is an alias for ExpectJSONSchemaByte.
+	RequireJSONSchemaByte(schema []byte) ExpectHTTPBuilder
 	// ExpectJSONSchemaFile is function for validate response by json schema from file
 	// For get file from network use:
 	// "http://www.some_host.com/schema.json"
 	// For get local file use:
 	// "file://./project/me/schema.json"
 	ExpectJSONSchemaFile(path string) ExpectHTTPBuilder
+	// AssertJSONSchemaFile is an alias for ExpectJSONSchemaFile.
+	AssertJSONSchemaFile(path string) ExpectHTTPBuilder
+	// RequireJSONSchemaFile is an alias for ExpectJSONSchemaFile.
+	RequireJSONSchemaFile(path string) ExpectHTTPBuilder
 
 	// AssertBody is function for validate response body.
 	// Available asserts from asserts/json/json.go:
